@@ -41,7 +41,7 @@
     ".prb-c:hover{background:rgba(224,184,90,.16);border-color:#E0B85A}",
     ".prb-c{text-decoration:none}.prb-c.wa{background:#25D366;border-color:#25D366;color:#053b1d}",
     ".prb-c.gold{background:#E0B85A;border-color:#E0B85A;color:#0E2547}",
-    ".prb-in{display:flex;gap:8px;padding:10px 12px;border-top:1px solid rgba(255,255,255,.1)}",
+    ".prb-in[hidden]{display:none!important}.prb-in{display:flex;gap:8px;padding:10px 12px;border-top:1px solid rgba(255,255,255,.1)}",
     ".prb-in input{flex:1;min-width:0;background:#06142d;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:11px 14px;font:500 14.5px Manrope,sans-serif;outline:none}",
     ".prb-in input:focus{border-color:#E0B85A}",
     ".prb-in button{width:44px;height:44px;border-radius:50%;border:0;background:#E0B85A;cursor:pointer;display:grid;place-items:center;flex:0 0 auto}",
@@ -54,19 +54,69 @@
     "@media (prefers-reduced-motion:reduce){.prb-m{animation:none}.prb-body{scroll-behavior:auto}}"
   ].join("\n");
 
-  var FAQ = [
-    { k: ["que es prime", "qué es prime", "como funciona", "cómo funciona", "que hacen", "qué hacen", "de que se trata", "de qué se trata"], q: "¿Qué es PRIME RISE?", a: "Es una red de afiliación. Las empresas afiliadas dan a su equipo una prestación: el trabajador adquiere lo que su casa necesita con comercios afiliados de su zona, al precio de contado, y lo cubre en partes por retención vía nómina, siempre con su autorización." },
-    { k: ["tiene costo", "costo de afili", "cuesta afili", "cuesta la afili", "me cuesta", "le cuesta", "nos cuesta", "cobran", "cobra algo", "es gratis", "sin costo", "hay que pagar", "tengo que pagar"], q: "¿Afiliarse tiene costo?", a: "No. La afiliación de empresas, comercios y despachos de servicios no tiene costo." },
-    { k: ["aval", "responsab", "garant"], q: "¿Mi empresa queda como aval?", a: "No. La empresa no es aval ni responde por lo que adquiera cada trabajador. Su participación es aplicar en nómina la retención que cada trabajador autoriza." },
-    { k: ["ciudad", "en donde", "en dónde", "donde estan", "dónde están", "donde operan", "dónde operan", "que zonas", "qué zonas", "cdmx", "estado de mexico", "estado de méxico"], q: "¿En qué ciudades están?", a: "Arrancamos en la Ciudad de México y su área metropolitana." },
-    { k: ["que puedo", "qué puedo", "comprar", "adquirir", "producto", "linea blanca", "línea blanca", "celular", "moto"], q: "¿Qué puede adquirir el trabajador?", a: "Bienes para su casa con los comercios afiliados de su zona, como línea blanca, electrónica, celulares, cómputo, muebles, colchones, motocicletas y bicicletas." },
-    { k: ["el cat", "que es cat", "qué es cat", "costo anual", "tabla de pagos"], q: "¿Qué es el CAT?", a: "Es el Costo Anual Total: reúne en un solo número el costo total del financiamiento y sirve para comparar opciones. El trabajador lo ve antes de firmar, junto con su tabla de pagos." },
-    { k: ["oficina", "presencial", "firma", "firmar", "celular"], q: "¿Hay que ir a alguna oficina?", a: "No. Todo se hace desde el celular, incluida la firma. El trabajador solo va al comercio afiliado por lo que eligió." },
-    { k: ["fraude", "datos", "privacidad", "seguro", "estafa", "anticipo", "deposito", "depósito"], q: "¿Cómo cuidan mis datos y evitan fraudes?", a: "Tus datos se usan solo para atender tu solicitud y no los vendemos (<a href='" + PRIV + "' target='_blank' rel='noopener'>aviso de privacidad</a>). PRIME RISE nunca te pedirá depósitos por adelantado ni contraseñas, y solo te contactamos desde correos @primerise.com.mx o desde el WhatsApp " + WA_TXT + "." },
-    { k: ["retencion", "retención", "por nomina", "por nómina", "vía nómina", "via nomina", "quincena", "cómo pago", "como pago", "cómo se paga", "como se paga", "cubro"], q: "¿Cómo lo cubre el trabajador?", a: "En partes, cada quincena, por retención vía nómina, sin filas y sin ir a pagar a ningún lado. Nada se aplica sin su autorización, que firma desde su celular." },
-    { k: ["comercio", "tienda", "negocio", "vender", "clientes"], q: "¿Qué gana un comercio afiliado?", a: "Nuevos clientes: los trabajadores de las empresas afiliadas de su zona, que le compran a su precio de contado. Las condiciones comerciales se explican en persona." },
-    { k: ["despacho", "contador", "contabilidad", "servicios", "nomina externa", "reclutamiento"], q: "¿Qué despachos pueden afiliarse?", a: "Despachos y proveedores de servicios para empresas: contabilidad, nómina, recursos humanos, reclutamiento, sistemas y cumplimiento. Al afiliarse aparecen frente a las empresas de la red." },
-    { k: ["contacto", "telefono", "teléfono", "whatsapp", "correo", "llamar", "humano", "persona", "asesor"], q: "¿Cómo hablo con una persona?", a: "Escríbenos por WhatsApp al " + WA_TXT + " o a contacto@primerise.com.mx. Horario: lunes a viernes de 9:00 a 18:00 y sábados de 9:00 a 14:00." }
+  var A_PRIV = "<a href='" + PRIV + "' target='_blank' rel='noopener'>aviso de privacidad</a>";
+  var TEMAS = [
+    { id: "gen", t: "Sobre PRIME RISE", qs: [
+      ["¿Qué es PRIME RISE?", "Es una red de afiliación. Las empresas afiliadas dan a su equipo una prestación: el trabajador adquiere lo que su casa necesita con comercios afiliados de su zona, al precio de contado, y lo cubre en partes por retención vía nómina, siempre con su autorización."],
+      ["¿Qué ofrecen exactamente?", "Afiliaciones. Afiliamos a empresas, comercios y despachos de servicios a nuestra red de prestaciones para el trabajador. PRIME RISE no te pide dinero para afiliarte."],
+      ["¿Afiliarse tiene costo?", "No. La afiliación de empresas, comercios y despachos de servicios no tiene costo."],
+      ["¿Quiénes pueden afiliarse?", "Empresas formales que quieren dar una prestación a su equipo, comercios que quieren nuevos clientes y despachos que dan servicios a empresas (contabilidad, nómina, recursos humanos, reclutamiento, sistemas y cumplimiento)."],
+      ["¿En qué ciudades están?", "Arrancamos en la Ciudad de México y su área metropolitana."],
+      ["¿Cómo empiezo?", "Toca «Quiero afiliarme» aquí mismo, llena el formulario «Afíliate» de la página o escríbenos por WhatsApp al " + WA_TXT + ". Te contactamos en un máximo de dos días hábiles."],
+      ["¿Tengo que ir a sus oficinas?", "No. Vamos a tu oficina o lo platicamos por videollamada, como te acomode. La firma es digital, desde el celular."],
+      ["¿Qué es una prestación?", "Es un beneficio que la empresa da a su personal además del sueldo. Con PRIME RISE, la prestación es que el trabajador pueda adquirir bienes para su casa con comercios afiliados y cubrirlos en partes, con su autorización."],
+      ["¿Cuál es su horario?", "Lunes a viernes de 9:00 a 18:00 y sábados de 9:00 a 14:00. Fuera de horario puedes dejar tus datos aquí y te contactamos el siguiente día hábil."],
+      ["¿Cómo hablo con una persona?", "Escríbenos por WhatsApp al " + WA_TXT + " o a contacto@primerise.com.mx. Con gusto te atendemos."]
+    ]},
+    { id: "emp", t: "Para empresas", qs: [
+      ["¿Le cuesta algo a mi empresa?", "No. Afiliar a tu empresa no tiene costo."],
+      ["¿Mi empresa queda como aval?", "No. Tu empresa no es aval ni responde por lo que adquiera cada trabajador. Su participación es aplicar en nómina la retención que cada trabajador autoriza."],
+      ["¿Qué gana mi empresa?", "Una prestación sin costo que tu equipo valora, que ayuda a atraer y retener personal, y que no te quita tiempo: Recursos Humanos solo aplica lo que cada trabajador autoriza."],
+      ["¿Qué tiene que hacer Recursos Humanos?", "Aplicar en la nómina la retención que cada trabajador autorizó y entregarla conforme al convenio. Nosotros te damos los formatos y te acompañamos en cada paso."],
+      ["¿Qué requisitos pide mi empresa?", "Ser una empresa formal, con su personal dado de alta en el IMSS y nómina timbrada (CFDI). En la reunión revisamos tu caso."],
+      ["¿Hay un contrato?", "Sí. Firmamos un convenio de afiliación claro, de forma digital. Tu área legal o tu contador pueden revisarlo antes de firmar."],
+      ["¿Qué pasa si un trabajador deja la empresa?", "Tu empresa no es aval. Solo aplica retenciones mientras el trabajador está en nómina; si sale, nos avisas y nosotros atendemos lo demás con él."],
+      ["¿Mi empresa comparte datos del personal?", "Solo lo necesario para aplicar la retención que cada trabajador autoriza, con su consentimiento y conforme a nuestro " + A_PRIV + "."],
+      ["¿Afecta mi nómina o mis impuestos?", "La retención aparece en el recibo de nómina como una deducción autorizada por el trabajador. Si tu contador tiene dudas, lo revisamos juntos en la reunión."],
+      ["¿Puedo dar por terminada la afiliación?", "Sí. El convenio dice cómo hacerlo, sin complicaciones."]
+    ]},
+    { id: "com", t: "Para comercios", qs: [
+      ["¿Qué gana mi comercio?", "Nuevos clientes: los trabajadores de las empresas afiliadas de tu zona, que te compran a tu precio de contado."],
+      ["¿Cuesta afiliar mi comercio?", "No. Afiliarte no tiene costo. Las condiciones comerciales te las explicamos en persona y quedan por escrito en tu convenio."],
+      ["¿Tengo que subir precios o pedir enganche?", "No. Vendes a tu precio de contado y no le pides enganche al trabajador."],
+      ["¿Cuándo y cómo recibo el pago?", "Los tiempos y la forma de pago se explican en la visita y quedan por escrito en tu convenio."],
+      ["¿Qué tipo de comercios buscan?", "Comercios de bienes para el hogar: línea blanca, electrónica, celulares, cómputo, muebles, colchones, motocicletas y bicicletas, entre otros."],
+      ["¿Qué necesito para afiliar mi comercio?", "Ser un negocio formal que emita factura (CFDI). Te visitamos para conocer tu negocio y explicarte cómo funciona."],
+      ["¿Cómo me encuentran los trabajadores?", "Te sumamos a la red de comercios afiliados que conocen los trabajadores de las empresas afiliadas cerca de ti."]
+    ]},
+    { id: "tra", t: "Para el trabajador", qs: [
+      ["¿Cómo obtengo el beneficio?", "Tu empresa debe estar afiliada a PRIME RISE. Si todavía no lo está, pídele a Recursos Humanos que nos contacte o recomiéndala aquí mismo."],
+      ["¿Qué puedo adquirir?", "Bienes para tu casa con los comercios afiliados de tu zona: línea blanca, electrónica, celulares, cómputo, muebles, colchones, motocicletas y bicicletas."],
+      ["¿Cómo lo cubro?", "En partes, cada quincena, por retención vía nómina, sin filas y sin ir a pagar a ningún lado. Nada se aplica sin tu autorización, que firmas desde tu celular."],
+      ["¿Cuánto me retienen?", "Lo que tú autorices. Antes de firmar ves el monto de cada retención, tus condiciones y tu tabla de pagos."],
+      ["¿Me cuesta más que de contado?", "El comercio afiliado respeta su precio de contado y no te pide enganche. El beneficio tiene un costo que se te informa con claridad antes de firmar; revisa siempre tus condiciones, tu CAT y tu tabla de pagos."],
+      ["¿Qué es el CAT?", "Es el Costo Anual Total: reúne en un solo número el costo total y sirve para comparar opciones. Lo ves antes de firmar, junto con tu tabla de pagos."],
+      ["¿Quién otorga el beneficio?", "El beneficio para adquirir bienes lo otorga una entidad financiera, sujeto a aprobación. Las condiciones se informan antes de firmar."],
+      ["¿Tengo que ir a una oficina?", "No. Todo se hace desde tu celular, incluida la firma. Solo vas al comercio afiliado por lo que elegiste."],
+      ["¿Mi empresa sabrá lo que compré?", "Recursos Humanos solo recibe lo necesario para aplicar la retención que autorizaste."],
+      ["¿Qué pasa si cambio de trabajo?", "Avísanos y te explicamos tus opciones para cubrir lo que quede pendiente."],
+      ["Mi empresa no está afiliada, ¿qué hago?", "Recomiéndala aquí mismo con el botón «Recomendar a mi empresa» y nosotros visitamos a Recursos Humanos. Para la empresa no tiene costo."]
+    ]},
+    { id: "ser", t: "Para despachos", qs: [
+      ["¿Qué despachos pueden afiliarse?", "Despachos y proveedores de servicios para empresas: contabilidad, nómina, recursos humanos, reclutamiento, sistemas y cumplimiento."],
+      ["¿Qué gana mi despacho?", "Apareces frente a las empresas de la red PRIME RISE y puedes ofrecer a tus clientes una prestación sin costo para su equipo."],
+      ["¿Cuesta afiliar mi despacho?", "No. La afiliación no tiene costo."],
+      ["¿Puedo recomendar a mis clientes?", "Sí. Si tus clientes son PyMEs formales, puedes presentarnos y te acompañamos en la reunión."]
+    ]},
+    { id: "seg", t: "Seguridad y datos", qs: [
+      ["¿Piden depósitos o anticipos?", "Nunca. PRIME RISE no te pide depósitos, anticipos ni contraseñas para afiliarte."],
+      ["¿Cómo sé que es PRIME RISE de verdad?", "Solo te contactamos desde correos @primerise.com.mx o desde el WhatsApp " + WA_TXT + ", y nuestra página es primerise.com.mx."],
+      ["¿Qué hago si me piden dinero a su nombre?", "No pagues nada. Avísanos de inmediato por WhatsApp al " + WA_TXT + " o a contacto@primerise.com.mx."],
+      ["¿Cómo cuidan mis datos?", "Los usamos solo para atender tu solicitud y no los vendemos. Consulta nuestro " + A_PRIV + "."],
+      ["¿Cómo pido que borren mis datos?", "Escribe a contacto@primerise.com.mx para ejercer tus derechos de acceso, rectificación, cancelación u oposición, como indica nuestro " + A_PRIV + "."],
+      ["¿Dejan de escribirme si lo pido?", "Sí. Responde BAJA a cualquier mensaje nuestro y no volvemos a escribirte."],
+      ["¿Es una tanda o algo parecido?", "No. PRIME RISE no recibe dinero de nadie para afiliarse ni promete ganancias. Es una red de afiliación para dar una prestación al trabajador."]
+    ]}
   ];
 
   var PERFIL = {
@@ -135,7 +185,8 @@
       { t: "Tengo un comercio", f: function () { perfil("comercio"); } },
       { t: "Soy trabajador", f: function () { perfil("trabajador"); } },
       { t: "Tengo un despacho de servicios", f: function () { perfil("servicios"); } },
-      { t: "Tengo una pregunta", f: preguntas }
+      { t: "Tengo una pregunta", f: preguntas },
+      { t: "Hablar con una persona", wa: "Hola, quiero información de la afiliación a PRIME RISE." }
     ]);
   }
   function perfil(k) {
@@ -143,26 +194,38 @@
     p.txt.forEach(function (t) { bot(t); });
     menuPerfil();
   }
+  var TEMA_DE = { empresa: "emp", comercio: "com", trabajador: "tra", servicios: "ser" };
+  function ctaAfiliar() { return { t: st.perfil ? PERFIL[st.perfil].cta : "Quiero afiliarme", gold: true, f: st.perfil ? consentimiento : elegirPerfilAfiliar }; }
   function menuPerfil() {
     var p = PERFIL[st.perfil];
     chips([
       { t: p.cta, gold: true, f: consentimiento },
-      { t: "Tengo una pregunta", f: preguntas },
-      { t: "Hablar por WhatsApp", wa: "Hola, me interesa PRIME RISE (" + p.etiqueta.toLowerCase() + ")." }
+      { t: "Ver preguntas frecuentes", f: function () { tema(TEMA_DE[st.perfil]); } },
+      { t: "Hablar por WhatsApp", wa: "Hola, me interesa la afiliación a PRIME RISE (" + p.etiqueta.toLowerCase() + ")." },
+      { t: "Volver al inicio", f: inicio }
     ]);
   }
   function preguntas() {
-    bot("Elige una pregunta o escríbela abajo con tus palabras.");
-    var l = FAQ.slice(0, 8).map(function (f) { return { t: f.q, f: function () { responder(f); } }; });
+    bot("¿De qué tema es tu pregunta?", 400);
+    var l = TEMAS.map(function (tm) { return { t: tm.t, f: function () { tema(tm.id); } }; });
     l.push({ t: "Volver al inicio", f: inicio });
     chips(l);
   }
-  function responder(f) {
-    bot(f.a);
+  function tema(id) {
+    var tm = TEMAS.filter(function (x) { return x.id === id; })[0];
+    bot("Elige tu pregunta:", 350);
+    var l = tm.qs.map(function (q, i) { return { t: q[0], f: function () { responder(id, i); } }; });
+    l.push({ t: "Ver otros temas", f: preguntas });
+    chips(l);
+  }
+  function responder(id, i) {
+    var tm = TEMAS.filter(function (x) { return x.id === id; })[0], q = tm.qs[i];
+    bot(q[1]);
     var l = [];
-    if (!st.enviado) { l.push({ t: st.perfil ? PERFIL[st.perfil].cta : "Quiero afiliarme", gold: true, f: st.perfil ? consentimiento : elegirPerfilAfiliar }); }
-    l.push({ t: "Otra pregunta", f: preguntas });
-    l.push({ t: "Hablar por WhatsApp", wa: "Hola, tengo una pregunta sobre PRIME RISE: " + f.q });
+    if (!st.enviado) { l.push(ctaAfiliar()); }
+    l.push({ t: "Otra pregunta de este tema", f: function () { tema(id); } });
+    l.push({ t: "Ver otros temas", f: preguntas });
+    l.push({ t: "Hablar por WhatsApp", wa: "Hola, tengo una pregunta sobre PRIME RISE: " + q[0] });
     chips(l);
   }
   function elegirPerfilAfiliar() {
@@ -196,13 +259,13 @@
     if (p === "empresa") { q = st.perfil === "trabajador" ? "¿En qué empresa trabajas?" : (st.perfil === "comercio" ? "¿Cómo se llama tu comercio?" : (st.perfil === "servicios" ? "¿Cómo se llama tu despacho?" : "¿Cómo se llama tu empresa?")); }
     bot(q, 450);
     if (p === "correo") { chips([{ t: "Omitir", f: function () { st.d.correo = ""; siguiente(); } }]); }
-    cola.then(function () { inp.placeholder = PASOS[p].ph; inp.type = p === "tel" ? "tel" : (p === "correo" ? "email" : "text"); inp.focus({ preventScroll: true }); });
+    cola.then(function () { form.hidden = false; inp.placeholder = PASOS[p].ph; inp.type = p === "tel" ? "tel" : (p === "correo" ? "email" : "text"); inp.focus({ preventScroll: true }); });
   }
   function siguiente() {
     var orden = ["nombre", "empresa", "tel", "correo", "ciudad"];
     var i = orden.indexOf(st.paso);
     if (i > -1) { if (i < orden.length - 1) { pedir(orden[i + 1]); return; } }
-    st.paso = ""; inp.placeholder = "Escribe tu pregunta"; inp.type = "text";
+    st.paso = ""; form.hidden = true; inp.type = "text";
     if (st.perfil === "empresa") {
       bot("Última: ¿cuántas personas tiene dadas de alta en el IMSS?");
       chips(["1 a 10", "11 a 50", "51 a 100", "101 a 250", "Más de 250"].map(function (r) { return { t: r, f: function () { st.d.imss = r; enviar(); } }; }));
@@ -241,22 +304,6 @@
     chips([{ t: "Abrir WhatsApp", wa: resumen }, { t: "Tengo otra pregunta", f: preguntas }]);
   }
 
-  function buscar(t) {
-    var s = t.toLowerCase();
-    var mejor = null, pts = 0;
-    FAQ.forEach(function (f) { var n = 0; f.k.forEach(function (k) { if (s.indexOf(k) > -1) { n += k.length; } }); if (n > pts) { pts = n; mejor = f; } });
-    return mejor;
-  }
-  function libre(t) {
-    var s = t.toLowerCase();
-    if (/afili|registr|inscrib|unirme|quiero entrar|me interesa/.test(s)) { if (st.perfil) { consentimiento(); } else { elegirPerfilAfiliar(); } return; }
-    if (/^(hola|buen|buenas|qué tal|que tal)/.test(s)) { bot("¡Hola! ¿En qué te ayudo?"); chips([{ t: "Ver preguntas frecuentes", f: preguntas }, { t: "Quiero afiliarme", gold: true, f: elegirPerfilAfiliar }]); return; }
-    var f = buscar(t);
-    if (f) { responder(f); return; }
-    bot("No tengo esa respuesta exacta. Para no darte información incorrecta, mejor te atiende una persona del equipo.");
-    chips([{ t: "Preguntar por WhatsApp", wa: "Hola, tengo una pregunta sobre PRIME RISE: " + t }, { t: "Ver preguntas frecuentes", f: preguntas }]);
-  }
-
   function alEnviar(ev) {
     ev.preventDefault();
     var v = inp.value.trim(); if (!v) { return; }
@@ -267,10 +314,9 @@
       st.d[st.paso] = st.paso === "tel" ? v.replace(/\D/g, "").slice(-10) : v.slice(0, 120);
       siguiente(); return;
     }
-    libre(v.slice(0, 300));
   }
 
-  function abrir() { pan.hidden = false; btn.setAttribute("aria-expanded", "true"); if (!st.abierto) { st.abierto = true; inicio(); } setTimeout(function () { if (window.innerWidth > 520) { inp.focus({ preventScroll: true }); } }, 50); }
+  function abrir() { pan.hidden = false; btn.setAttribute("aria-expanded", "true"); if (!st.abierto) { st.abierto = true; inicio(); } }
   function cerrar() { pan.hidden = true; btn.setAttribute("aria-expanded", "false"); }
   var btn;
 
@@ -285,15 +331,15 @@
       '<div class="prb-hd"><div class="prb-av"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><div><b>Asistente PRIME RISE</b><small>Responde al instante</small></div>' +
       '<button class="prb-rs" type="button" aria-label="Empezar de nuevo" title="Empezar de nuevo">↺</button><button class="prb-x" type="button" aria-label="Cerrar">×</button></div>' +
       '<div class="prb-body" id="prb-body" aria-live="polite"></div>' +
-      '<form class="prb-in" autocomplete="on"><input type="text" maxlength="300" placeholder="Escribe tu pregunta" aria-label="Escribe tu mensaje"><button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M3 20.5 21 12 3 3.5l.01 6.6L15 12 3.01 13.9z"/></svg></button></form>' +
-      '<div class="prb-ft">Respuestas informativas. Para dudas puntuales te atiende una persona por WhatsApp. <a href="' + PRIV + '" target="_blank" rel="noopener">Aviso de privacidad</a>.</div>' +
+      '<form class="prb-in" autocomplete="on" hidden><input type="text" maxlength="120" placeholder="Escribe aquí" aria-label="Escribe tu respuesta"><button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M3 20.5 21 12 3 3.5l.01 6.6L15 12 3.01 13.9z"/></svg></button></form>' +
+      '<div class="prb-ft">Respuestas informativas. Si tu duda no aparece, te atiende una persona por WhatsApp. <a href="' + PRIV + '" target="_blank" rel="noopener">Aviso de privacidad</a>.</div>' +
       '</div>';
     document.body.appendChild(root);
     btn = root.querySelector(".prb-btn"); pan = root.querySelector(".prb-pan"); body = root.querySelector(".prb-body");
     form = root.querySelector(".prb-in"); inp = form.querySelector("input");
     btn.onclick = function () { if (pan.hidden) { abrir(); } else { cerrar(); } };
     root.querySelector(".prb-x").onclick = cerrar;
-    root.querySelector(".prb-rs").onclick = function () { body.innerHTML = ""; cola = Promise.resolve(); inicio(); };
+    root.querySelector(".prb-rs").onclick = function () { body.innerHTML = ""; cola = Promise.resolve(); form.hidden = true; inicio(); };
     form.addEventListener("submit", alEnviar);
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") { if (!pan.hidden) { cerrar(); } } });
     document.querySelectorAll('a[href="#asistente"]').forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); abrir(); }); });
