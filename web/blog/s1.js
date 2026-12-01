@@ -75,6 +75,6 @@ function render(ps){posts=ps.map(mapPost);cards={};$("px-grid").innerHTML="";pos
 render(FB);
 var qt;$("px-q").addEventListener("input",function(){clearTimeout(qt);var v=this.value;qt=setTimeout(function(){qv=norm(v.trim());apply(true)},120)});
 W.addEventListener("resize",place);if(D.fonts&&D.fonts.ready){D.fonts.ready.then(place)}
-if(location.protocol!=="file:")fetch("/wp-json/wp/v2/posts?_embed&per_page=12").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(ps){if(!Array.isArray(ps)||!ps.length)throw 0;var same=ps.length===posts.length&&ps.every(function(p,i){return p.id===posts[i].id});if(!same)render(ps)}).catch(function(){});
+if(location.protocol!=="file:")fetch("/wp-json/wp/v2/posts?_embed&per_page=100").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(ps){if(!Array.isArray(ps)||!ps.length)throw 0;var same=ps.length===posts.length&&ps.every(function(p,i){return p.id===posts[i].id});if(!same)render(ps)}).catch(function(){});
 
 })();
