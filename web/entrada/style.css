@@ -310,3 +310,6 @@ body{margin:0}
 .px-ent .prb-card .wp-block-post-featured-image img{height:100%;width:100%;object-fit:cover}
 /* ancho de lectura ~65 caracteres reales (el ch de la fuente es mas ancho que el caracter medio) */
 .px-ent .wp-block-post-content,.px-ent .px-ent-body{max-width:calc(33em + 40px)!important;box-sizing:border-box}
+/* separacion entre la imagen de portada y el cuerpo */
+.px-ent .wp-block-post-content{margin-top:28px!important;padding-top:0!important}
+@media(min-width:760px){.px-ent .wp-block-post-content{margin-top:40px!important}}
