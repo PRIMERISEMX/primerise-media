@@ -297,3 +297,8 @@ body{margin:0}
 .px-ent .prb-t,.px-ent .prb-t a{color:#0E2547;text-decoration:none;font-size:1.1rem;line-height:1.25;margin:10px 0 6px}
 .px-ent .prb-ex{font-size:.9rem;color:#4B5B77;margin:0 0 8px}
 @media(max-width:900px){.px-ent .prb-grid{grid-template-columns:1fr}.px-ent .prb-sub{margin:28px 16px 0}}
+.px-ent .wp-block-post-content{font-size:19px!important;letter-spacing:normal!important}
+@media(min-width:760px){.px-ent .wp-block-post-content{font-size:20px!important}}
+.px-ent .prb-card .prb-t,.px-ent .prb-card .prb-t a,.px-ent .prb-card h3{letter-spacing:normal!important;line-height:1.3!important;font-size:1.1rem!important;font-weight:800;word-spacing:normal}
+.px-ent .prb-card .prb-ex,.px-ent .prb-card .prb-ex *{color:#4B5B77!important;opacity:1!important;letter-spacing:normal!important;line-height:1.5!important;font-size:.9rem}
+.px-ent .prb-card .wp-block-post-date{font-size:.8rem;color:#4B5B77}
