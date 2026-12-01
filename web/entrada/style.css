@@ -308,3 +308,5 @@ body{margin:0}
 .px-ent .wp-block-post-content :is(p,li,blockquote,dd,dt),.px-ent .wp-block-post-content :is(p,li).wp-block-paragraph{font-size:19px!important;line-height:1.65!important;letter-spacing:normal!important;word-spacing:normal!important;font-stretch:100%!important;text-wrap:wrap!important}
 .px-ent .prb-card .wp-block-post-featured-image{aspect-ratio:16/10;overflow:hidden;background:#0E2547 url(https://primerise.com.mx/wp-content/uploads/2026/11/poster-hero.jpg) center/cover no-repeat}
 .px-ent .prb-card .wp-block-post-featured-image img{height:100%;width:100%;object-fit:cover}
+/* ancho de lectura ~65 caracteres reales (el ch de la fuente es mas ancho que el caracter medio) */
+.px-ent .wp-block-post-content,.px-ent .px-ent-body{max-width:calc(33em + 40px)!important;box-sizing:border-box}
